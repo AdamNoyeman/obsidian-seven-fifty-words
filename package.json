@@ -1,0 +1,21 @@
+{
+  "name": "seven-fifty-words",
+  "version": "1.2.0",
+  "private": true,
+  "description": "750 слов каждый день: плагин для Obsidian",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/core.test.ts tests/transfer.test.ts",
+    "build": "node esbuild.config.mjs",
+    "build:harness": "esbuild harness/entry.ts --bundle --outfile=harness/bundle.js --format=iife --target=es2020 --alias:obsidian=./harness/obsidian-mock.ts --log-level=warning",
+    "test:ui": "npm run build:harness && node harness/e2e.mjs && node harness/transfer.mjs && node harness/mobile.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "obsidian": "^1.14.4",
+    "playwright": "^1.63.0",
+    "typescript": "^5.6.0"
+  }
+}

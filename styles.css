@@ -1,0 +1,471 @@
+/*
+ * 750 слов.
+ * Главный образ: линия на полях рукописи. Она наполняется чернилами сверху вниз,
+ * а деления отмечают три страницы. Цвета берутся из темы Obsidian.
+ */
+
+.sfw {
+  --sfw-progress: 0;
+  --sfw-margin: 6.5rem;
+  --sfw-measure: 40rem;
+  --sfw-ink-color: var(--text-normal);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--background-primary);
+}
+
+.sfw.is-done {
+  --sfw-ink-color: var(--interactive-accent);
+}
+
+.workspace-leaf-content[data-type="seven-fifty-words"] .view-content.sfw {
+  padding: 0;
+  overflow: hidden;
+}
+
+body:not(.is-mobile) .workspace-leaf-content[data-type="seven-fifty-words"] > .view-header {
+  display: none;
+}
+
+/* Верхняя строка */
+
+.sfw-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 1rem 0.6rem 1.5rem;
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  transition: opacity 0.6s ease;
+}
+
+.sfw.is-typing .sfw-bar {
+  opacity: 0.25;
+}
+
+.sfw-bar:hover,
+.sfw-bar:focus-within {
+  opacity: 1;
+}
+
+.sfw-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.sfw-streak {
+  margin-right: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sfw-icon.is-active {
+  color: var(--text-normal);
+}
+
+.sfw-newday {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+  background: var(--background-secondary);
+}
+
+/* Страница */
+
+.sfw-page {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--sfw-margin) minmax(0, var(--sfw-measure)) var(--sfw-margin);
+  justify-content: center;
+  column-gap: 1.5rem;
+}
+
+.sfw-margin {
+  position: relative;
+  min-height: 0;
+}
+
+.sfw-track {
+  position: absolute;
+  inset: 2.5rem 0 3.5rem 0;
+}
+
+.sfw-rule,
+.sfw-ink {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.sfw-rule {
+  bottom: 0;
+  width: 1px;
+  background: var(--background-modifier-border);
+}
+
+.sfw-ink {
+  width: 3px;
+  margin-right: -1px;
+  height: calc(var(--sfw-progress) * 100%);
+  background: var(--sfw-ink-color);
+  transition: height 0.3s ease-out, background-color 0.8s ease;
+}
+
+.sfw-tick {
+  position: absolute;
+  right: 0;
+  width: 0.5rem;
+  height: 1px;
+  background: var(--background-modifier-border-hover);
+}
+
+.sfw-tick-first {
+  top: 33.333%;
+}
+
+.sfw-tick-second {
+  top: 66.666%;
+}
+
+.sfw-tick-third {
+  top: 100%;
+}
+
+.sfw-head {
+  position: absolute;
+  right: 0.9rem;
+  top: calc(var(--sfw-progress) * 100%);
+  transform: translateY(-50%);
+  text-align: right;
+  font-family: var(--font-interface);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  white-space: nowrap;
+  transition: top 0.3s ease-out;
+}
+
+.sfw-head-count {
+  font-size: 1.25rem;
+  color: var(--sfw-ink-color);
+  transition: color 0.8s ease;
+}
+
+.sfw-head-goal {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+.sfw-column {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sfw textarea.sfw-text {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+  padding: 2.25rem 0 35vh;
+  resize: none;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-normal);
+  caret-color: var(--interactive-accent);
+  font-family: var(--font-text);
+  font-size: var(--font-text-size, 1.0625rem);
+  line-height: 1.8;
+  scrollbar-width: thin;
+}
+
+.sfw textarea.sfw-text:focus,
+.sfw textarea.sfw-text:focus-visible,
+.sfw textarea.sfw-text:hover,
+.sfw textarea.sfw-text:active {
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.sfw textarea.sfw-text::placeholder {
+  color: var(--text-faint);
+}
+
+.sfw-note {
+  flex: none;
+  min-height: 3.25rem;
+  padding: 0.75rem 0 1rem;
+  font-family: var(--font-text);
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+  color: var(--text-muted);
+  transition: opacity 0.6s ease;
+}
+
+.sfw.is-typing .sfw-note:not(.is-fresh):not(.is-error) {
+  opacity: 0;
+}
+
+.sfw-note.is-error {
+  color: var(--text-error);
+}
+
+/* Календарь и статистика */
+
+.sfw-ledger {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.5rem 1.5rem 4rem;
+  outline: none;
+}
+
+.sfw-ledger-column {
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.sfw button.sfw-back,
+.sfw button.sfw-open {
+  height: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-accent);
+  font-size: var(--font-ui-small);
+  cursor: pointer;
+}
+
+.sfw button.sfw-back:hover,
+.sfw button.sfw-open:hover {
+  text-decoration: underline;
+}
+
+.sfw-month {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+}
+
+.sfw-month h2 {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.sfw-month-nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.sfw-month-nav button[disabled] {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.sfw-sentence {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-text);
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.sfw-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 1.5rem;
+}
+
+.sfw-weekday {
+  padding-bottom: 0.25rem;
+  text-align: center;
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+
+.sfw button.sfw-cell {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 2px;
+  background: var(--background-secondary);
+  box-shadow: none;
+  color: var(--text-normal);
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.sfw button.sfw-cell:hover {
+  background: var(--background-modifier-hover);
+  box-shadow: none;
+}
+
+.sfw-cell-ink {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--sfw-fill, 0%);
+  background: var(--background-modifier-border-hover);
+}
+
+.sfw-cell-day {
+  position: relative;
+}
+
+.sfw button.sfw-cell.is-goal {
+  color: var(--text-on-accent);
+}
+
+.sfw-cell.is-goal .sfw-cell-ink {
+  background: var(--interactive-accent);
+}
+
+.sfw button.sfw-cell.is-future {
+  background: transparent;
+  color: var(--text-faint);
+  cursor: default;
+}
+
+.sfw button.sfw-cell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.sfw button.sfw-cell.is-today::after {
+  box-shadow: inset 0 0 0 1px var(--text-muted);
+}
+
+.sfw button.sfw-cell.is-selected::after {
+  box-shadow: inset 0 0 0 2px var(--text-normal);
+}
+
+.sfw button.sfw-cell:focus-visible,
+.sfw button.sfw-back:focus-visible,
+.sfw button.sfw-open:focus-visible {
+  outline: 2px solid var(--background-modifier-border-focus);
+  outline-offset: 1px;
+}
+
+.sfw-cell-empty {
+  aspect-ratio: 4 / 3;
+}
+
+.sfw-ledger h3 {
+  margin: 2rem 0 0;
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.sfw-day-actions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.sfw button.sfw-open[disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Строка состояния */
+
+.sfw-status {
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Узкие экраны */
+
+@media (max-width: 52rem) {
+  .sfw {
+    --sfw-margin: 3.5rem;
+  }
+
+  .sfw-page {
+    grid-template-columns: var(--sfw-margin) minmax(0, 1fr) 1rem;
+    column-gap: 0.875rem;
+  }
+
+  .sfw-head {
+    right: 0.5rem;
+  }
+
+  .sfw-head-count {
+    font-size: 1rem;
+  }
+
+  .sfw-bar {
+    padding-left: 1rem;
+  }
+
+  .sfw-ledger {
+    padding-inline: 1rem;
+  }
+
+  .sfw button.sfw-cell,
+  .sfw-cell-empty {
+    aspect-ratio: 1;
+  }
+}
+
+/* Телефоны и планшеты: кнопки под палец */
+
+.is-mobile .sfw .sfw-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.is-mobile .sfw button.sfw-back,
+.is-mobile .sfw button.sfw-open {
+  min-height: 2.75rem;
+  padding: 0.75rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sfw-bar,
+  .sfw-ink,
+  .sfw-head,
+  .sfw-head-count,
+  .sfw-note {
+    transition: none;
+  }
+}

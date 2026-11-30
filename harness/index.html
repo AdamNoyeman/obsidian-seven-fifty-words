@@ -1,0 +1,17 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>750 слов: проверка</title>
+<style>
+body{margin:0;height:100vh;display:grid;grid-template-rows:1fr 24px;font-family:-apple-system,"Segoe UI",Inter,Roboto,sans-serif;overflow:hidden;
+--font-interface:Inter,"Segoe UI",Roboto,sans-serif;--font-text:Inter,"Segoe UI",Roboto,sans-serif;--font-text-size:16px;--font-ui-smaller:12px;--font-ui-small:13px;--text-on-accent:#fff;--text-error:#e93147;--interactive-accent:hsl(254,80%,68%);--text-accent:hsl(254,80%,60%);}
+body.theme-light{--background-primary:#fff;--background-secondary:#f6f6f6;--background-modifier-border:#e0e0e0;--background-modifier-border-hover:#c8c8c8;--background-modifier-border-focus:#9a86ee;--background-modifier-hover:rgba(0,0,0,.067);--text-normal:#222;--text-muted:#5c5c5c;--text-faint:#ababab;color:#222}
+body.theme-dark{--background-primary:#1e1e1e;--background-secondary:#262626;--background-modifier-border:#363636;--background-modifier-border-hover:#4a4a4a;--background-modifier-border-focus:#9a86ee;--background-modifier-hover:rgba(255,255,255,.075);--text-normal:#dadada;--text-muted:#b3b3b3;--text-faint:#666;color:#dadada;background:#1e1e1e}
+#shell{display:flex;min-height:0}#ribbon{width:44px;background:var(--background-secondary);border-right:1px solid var(--background-modifier-border)}
+#left,#right{width:240px;background:var(--background-secondary);border-right:1px solid var(--background-modifier-border)}#right{border-left:1px solid var(--background-modifier-border);border-right:0}
+#main{flex:1;min-width:0;display:flex}.workspace-leaf,.workspace-leaf-content,.view-container{flex:1;min-width:0;height:100%;display:flex;flex-direction:column}.view-content{flex:1;min-height:0}
+#status{display:flex;justify-content:flex-end;align-items:center;padding:0 12px;font-size:12px;color:var(--text-muted);background:var(--background-secondary);border-top:1px solid var(--background-modifier-border)}
+button{height:30px;padding:4px 12px;border-radius:4px;border:0;background:var(--background-modifier-hover);color:var(--text-normal);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+button.clickable-icon{background:transparent;box-shadow:none;padding:4px;height:auto;color:var(--text-muted)}
+textarea{border:1px solid var(--background-modifier-border);border-radius:4px;background:var(--background-primary);padding:6px 8px}
+textarea:focus{box-shadow:0 0 0 2px var(--background-modifier-border-focus)}
+</style><link rel="stylesheet" href="../styles.css"></head>
+<body class="theme-light"><div id="shell"><div id="ribbon"></div><div id="left"></div><div id="main"></div><div id="right"></div></div><div id="status"></div>
+<script src="bundle.js"></script></body></html>

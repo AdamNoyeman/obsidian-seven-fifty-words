@@ -1,0 +1,9 @@
+{
+  "id": "seven-fifty-words",
+  "name": "750 слов",
+  "version": "1.2.0",
+  "minAppVersion": "1.7.2",
+  "description": "Чистый экран для ежедневного письма: 750 слов в день, строгая серия, календарь, статистика и перенос в дневные заметки.",
+  "author": "Keruah",
+  "isDesktopOnly": false
+}

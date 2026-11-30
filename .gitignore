@@ -1,0 +1,5 @@
+node_modules/
+dist/
+harness/bundle.js
+data.json
+.DS_Store
